@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SecureScanGo — Triagem SAST</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="brand"><div class="symbol" aria-hidden="true">S</div><div><strong>SecureScanGo</strong><small>Triagem de alertas SAST</small></div></div><nav><a href="/docs">API</a><button id="download" class="subtle">Exportar CSV</button><button id="import" class="primary">Importar JSON</button><input type="file" accept=".json,application/json" id="file" hidden></nav></header>
+<main>
+<div class="intro"><div><h1>Central de triagem</h1><p>Priorize alertas, documente decisões e acompanhe a revisão.</p></div><button id="reset" class="subtle">Restaurar demonstração</button></div>
+<div class="notice"><strong>Ambiente demonstrativo.</strong> Utilize somente dados fictícios ou autorizados. Anotações ficam neste navegador; o JSON importado é processado pela API, sem armazenamento no servidor. Não inclua código-fonte, credenciais ou dados confidenciais.</div>
+<section class="stats" aria-label="Indicadores">
+<article><span>Alertas registrados</span><strong id="total">—</strong><small>Todos os projetos</small></article>
+<article><span>A revisar</span><strong id="pending">—</strong><small>Sem decisão</small></article>
+<article><span>Prioritários em aberto</span><strong id="urgent">—</strong><small>Prioridade urgente ou alta</small></article>
+<article><span>Decisões registradas</span><strong id="reviewed">—</strong><small id="progress">Taxa de triagem</small></article>
+</section>
+<div class="overview">
+<section class="summary"><div><h2>Distribuição por severidade</h2><p>Total por classificação original normalizada</p></div><div id="distribution" class="distribution"></div><div id="severity-legend" class="legend"></div></section>
+<section class="summary"><h2>Status da triagem</h2><p>Decisões manuais, independentes do scanner</p><div id="status-bars" class="status-bars"></div></section>
+</div>
+<section class="workspace">
+<div class="queue"><div class="section-head"><div><h2>Fila de alertas</h2><p id="count">Carregando...</p></div><label class="search"><span>Buscar</span><input id="search" placeholder="Regra, projeto, descrição..." type="search"></label></div>
+<div class="filters"><label>Projeto<select id="project"><option value="">Todos</option></select></label><label>Severidade<select id="severity"><option value="">Todas</option><option>BLOCKER</option><option>CRITICAL</option><option>MAJOR</option><option>MINOR</option><option>INFO</option><option>UNKNOWN</option></select></label><label>Status<select id="status-filter"><option value="">Todos</option><option value="pending">A revisar</option><option value="confirmed">Confirmado</option><option value="false_positive">Falso positivo</option><option value="resolved">Resolvido</option><option value="accepted">Risco aceito</option></select></label><button id="clear" class="subtle">Limpar</button></div>
+<div id="list" class="alerts"></div></div>
+<aside class="detail" aria-label="Detalhes e decisão"><div id="detail-empty"><h2>Selecione um alerta</h2><p>Os detalhes e as opções de triagem serão exibidos aqui.</p></div>
+<div id="detail" hidden><div class="detail-top"><span id="key" class="mono"></span><span id="severity-tag" class="tag"></span></div><h2 id="message"></h2><p id="location" class="mono location"></p>
+<div class="detail-meta"><div><span>Projeto</span><strong id="detail-project"></strong></div><div><span>Tipo</span><strong id="kind"></strong></div><div><span>Regra</span><strong id="rule" class="mono"></strong></div><div><span>Status na origem</span><strong id="source-status"></strong></div></div>
+<div class="priority"><div><span>Ordem sugerida de revisão</span><strong id="score"></strong></div><p id="basis"></p><small>Heurística de fila, não comprova vulnerabilidade nem substitui análise humana.</small></div>
+<form id="decision"><h3>Registrar decisão</h3><label>Classificação<select id="decision-status" required><option value="pending">A revisar</option><option value="confirmed">Confirmado</option><option value="false_positive">Falso positivo</option><option value="resolved">Resolvido</option><option value="accepted">Risco aceito</option></select></label><label>Justificativa<textarea id="reason" maxlength="1000" rows="4" placeholder="Descreva a evidência e o contexto da decisão..." required></textarea></label><button type="submit" class="primary">Salvar decisão</button></form>
+<h3>Histórico local</h3><div id="history" class="history"></div></div>
+</aside></section>
+<p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<footer>SecureScanGo · Projeto educacional independente · Nenhum alerta de uma análise real é incluído na demonstração.</footer>
+</main><script src="/static/app.js" defer></script></body></html>

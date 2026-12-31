@@ -1,0 +1,7 @@
+{
+  "issues": [
+    {"key": "EX-001", "project": "exemplo-demo", "component": "exemplo-demo:api/validation.py", "line": 31, "rule": "py:demo-01", "message": "Revisar validação de entradas", "type": "VULNERABILITY", "severity": "CRITICAL", "status": "OPEN"},
+    {"key": "EX-002", "project": "exemplo-demo", "component": "exemplo-demo:ui/policy.js", "line": 19, "rule": "js:demo-10", "message": "Revisar política de conteúdo", "type": "SECURITY_HOTSPOT", "severity": "MAJOR", "status": "OPEN"},
+    {"key": "EX-003", "project": "exemplo-demo", "component": "exemplo-demo:core/config.py", "rule": "py:demo-08", "message": "Revisar configuração", "impacts": [{"softwareQuality": "SECURITY", "severity": "HIGH"}]}
+  ]
+}
