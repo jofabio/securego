@@ -8,7 +8,7 @@ from .demo import sample
 from .triage import normalize, MAX_BYTES
 
 ROOT = Path(__file__).resolve().parents[1]
-app = FastAPI(title="SecureScanGo API", version="1.0.0", description="Defensive normalization and triage of SAST alert metadata.")
+app = FastAPI(title="SecureGo API", version="1.0.0", description="Defensive normalization and triage of SAST alert metadata.")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 

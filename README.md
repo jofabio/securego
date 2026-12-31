@@ -1,4 +1,4 @@
-# SecureScanGo — triagem de alertas SAST
+# SecureGo — triagem de alertas SAST
 
 Aplicação web defensiva para organizar e revisar metadados de alertas de análise estática de código (SAST). O sistema simula um fluxo de engenharia de segurança: importar alertas, ordenar a fila, registrar decisões justificadas e analisar a evolução da revisão.
 
