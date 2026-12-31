@@ -4,6 +4,10 @@ Aplicação web defensiva para organizar e revisar metadados de alertas de anál
 
 **Projeto independente de portfólio.** A demonstração contém 48 alertas fictícios, distribuídos em três projetos inventados. Não contém dados internos de laboratório, código-fonte externo, credenciais nem resultados de pesquisas reais.
 
+**Demonstração online:** [SecureGo no Render](https://securego.onrender.com) · [Documentação da API](https://securego.onrender.com/docs).
+
+Hospedagem no plano gratuito do Render: a primeira visita após inatividade pode demorar enquanto o serviço inicia. Utilize somente dados fictícios ou metadados cuja divulgação esteja autorizada.
+
 ## Funcionalidades
 
 - Normalização de metadados JSON no formato `{"issues": [...]}` ou lista de alertas.
@@ -21,8 +25,8 @@ Aplicação web defensiva para organizar e revisar metadados de alertas de anál
 Requer Python 3.10+.
 
 ```bash
-git clone https://github.com/jofabio/securescango.git
-cd securescango
+git clone https://github.com/jofabio/securego.git
+cd securego
 python -m venv .venv
 ```
 
